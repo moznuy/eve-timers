@@ -103,8 +103,12 @@ function App() {
   }, [setAgroTimer]);
 
   useEffect(() => {
-    EventsOn("keydown", resetAgroTimer);
-    return () => EventsOff("keydown");
+    EventsOn("agroKey", resetAgroTimer);
+    EventsOn("siteKey", markSiteTimer);
+    return () => {
+      EventsOff("agroKey");
+      EventsOff("siteKey");
+    };
   }, []);
 
   const removeSiteTimer = useCallback(

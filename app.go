@@ -24,25 +24,40 @@ func NewApp() *App {
 func (a *App) startup(ctx context.Context) {
 	a.ctx = ctx
 
-	hk := hotkey.New([]hotkey.Modifier{hotkey.ModCtrl}, hotkey.KeyReturn)
-	err := hk.Register()
+	agroKey := hotkey.New([]hotkey.Modifier{hotkey.ModCtrl}, hotkey.KeyReturn)
+	err := agroKey.Register()
 	if err != nil {
 		log.Fatalf("hotkey: failed to register hotkey: %v", err)
 		return
 	}
-	log.Printf("hotkey: %v is registered\n", hk)
+	log.Printf("agroKey: %v is registered\n", agroKey)
 
-	go func() {
+	siteKey := hotkey.New([]hotkey.Modifier{hotkey.ModCtrl}, 0x6b) // PLus
+	err = siteKey.Register()
+	if err != nil {
+		log.Fatalf("hotkey: failed to register hotkey: %v", err)
+		return
+	}
+	log.Printf("siteKey: %v is registered\n", siteKey)
+
+	run := func(ctx context.Context, key *hotkey.Hotkey, event string) {
+	outer:
 		for {
-			<-hk.Keydown()
-			log.Printf("hotkey: %v is down\n", hk)
-			runtime.EventsEmit(a.ctx, "keydown")
+			select {
+			case <-key.Keydown():
+				log.Printf("hotkey: %v is down\n", key)
+				runtime.EventsEmit(ctx, event)
+			case <-ctx.Done():
+				break outer
+			}
 		}
 		// <-hk.Keyup()
 		// log.Printf("hotkey: %v is up\n", hk)
-		hk.Unregister()
-		log.Printf("hotkey: %v is unregistered\n", hk)
-	}()
+		key.Unregister()
+		log.Printf("hotkey: %v is unregistered\n", key)
+	}
+	go run(ctx, agroKey, "agroKey")
+	go run(ctx, siteKey, "siteKey")
 }
 
 // Greet returns a greeting for the given name
