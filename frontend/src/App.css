@@ -1,3 +1,25 @@
+@keyframes slidein {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes slideout {
+  from {
+    transform: scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+
 .timer {
   display: inline-block;
   font-family: monospace, monospace;
@@ -6,10 +28,22 @@
 
   border: 1px solid black;
   padding: 0.5rem 1rem;
+  margin: 0.25rem;
 
   box-shadow:
-    inset -2px -2px 3px rgb(255 255 255 / 60%),
-    inset 2px 2px 3px rgb(0 0 0 / 60%);
+    inset -1px -1px 2px rgb(255 255 255 / 60%),
+    inset 1px 1px 2px rgb(0 0 0 / 60%);
+}
+
+.in {
+  animation: slidein 0.25s forwards;
+}
+.out {
+  animation: slideout 0.5s forwards;
+}
+
+.timer:hover {
+  background-color: color-mix(in srgb, rgba(27, 38, 54, 1) 65%, red);
 }
 
 .styled {
@@ -22,21 +56,60 @@
   color: #fff;
   text-shadow: 1px 1px 1px #000;
   border-radius: 10px;
-  background-color: rgb(220 0 0 / 100%);
+  background-color: rgb(0 180 0 / 100%);
   background-image: linear-gradient(to top left, rgb(0 0 0 / 20%), rgb(0 0 0 / 20%) 30%, rgb(0 0 0 / 0%));
   box-shadow:
-    inset 2px 2px 3px rgb(255 255 255 / 60%),
+    inset 2px 2px 3px rgb(200 255 255 / 60%),
     inset -2px -2px 3px rgb(0 0 0 / 60%);
 }
 
 .styled:hover {
-  background-color: rgb(255 0 0 / 100%);
+  background-color: rgb(0 255 0 / 100%);
 }
 
 .styled:active {
   box-shadow:
     inset -2px -2px 3px rgb(255 255 255 / 60%),
     inset 2px 2px 3px rgb(0 0 0 / 60%);
+}
+
+div.timers {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-around;
+  gap: 0.4rem;
+  padding: 1rem;
+}
+
+div.title {
+  background-color: cadetblue;
+  padding: 0.5rem 1rem;
+  min-width: 5rem;
+}
+
+div.timer-container {
+  /* background-color: beige; */
+  flex-grow: 1;
+  box-sizing: content-box;
+}
+
+div#site-timer {
+  /* background-color: cornflowerblue; */
+  flex-grow: 1;
+}
+
+div#App {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+body {
+  height: 100vh;
+}
+div#root {
+  height: 100%;
 }
 
 /* div#agro-timer {

@@ -2,6 +2,7 @@ package main
 
 import (
 	"embed"
+	"fmt"
 
 	"github.com/wailsapp/wails/v2"
 	"github.com/wailsapp/wails/v2/pkg/options"
@@ -13,20 +14,25 @@ var assets embed.FS
 
 func main() {
 	// Create an instance of the app structure
-	app := NewApp()
+	app, err := NewApp()
+	if err != nil {
+		fmt.Printf("Error loading config: %v\n", err)
+		return
+	}
 
 	// Create application with options
-	err := wails.Run(&options.App{
-		Title:  "timers",
-		Width:  300,
+
+	err = wails.Run(&options.App{
+		Title:  "Eve HQ Timers",
+		Width:  610,
 		Height: 300,
 		AssetServer: &assetserver.Options{
 			Assets: assets,
 		},
-		BackgroundColour: &options.RGBA{R: 27, G: 38, B: 54, A: 1},
-		AlwaysOnTop:      true,
-		// DisableResize:    true,
-		OnStartup: app.startup,
+		// BackgroundColour: &options.RGBA{R: 27, G: 38, B: 54, A: 1},
+		AlwaysOnTop:   true,
+		DisableResize: true,
+		OnStartup:     app.startup,
 		Bind: []interface{}{
 			app,
 		},
